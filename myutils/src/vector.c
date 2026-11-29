@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+
+const int  INT_MIN = (-2147483648);
+
 typedef struct vector{
     int *data;
     size_t size;
@@ -33,6 +36,32 @@ int vector_push_back(vector* v, int value){
     return 1;
 }
 
+int vector_size(vector* v){
+    return v->size;
+}
+
+int vector_set(vector *v, int index, int value){
+    size_t size = v->size;
+    if(index >= size){
+        return 0;
+    }
+    *(v->data+index) = value;
+    return 1;
+}
+
+int vector_reserve(vector *v){
+    
+}
+
+int vector_get(vector *v, int index){
+    int size = v->size;
+    if(index >= size){
+        fprintf(stderr, "accessing element beyond the size\n");
+        return INT_MIN;
+    }
+    int temp = *(v->data+index);
+    return temp;
+}
 
 void vector_destory(vector *v){
     free(v->data);
